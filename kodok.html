@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada sesuatu buat kamu 🐸</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;
+  background:linear-gradient(#cdeef2 65%,#79bfb0 65%);font-family:Gaegu,"Comic Sans MS",cursive;color:#24452f;text-align:center}
+h1{font-size:2rem}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible{outline:3px dashed #24452f;outline-offset:6px}
+#chest{width:min(320px,90vw);animation:munch 1.4s ease-in-out infinite}
+svg{width:100%;overflow:visible}
+.lid,.frog,.legs{transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.lid{transform-origin:150px 170px;animation:chew .7s ease-in-out infinite alternate}
+.legs{transform-origin:150px 165px;animation:kick .35s ease-in-out infinite alternate}
+.frog{transform:translateY(75px);opacity:0}
+.open{animation:none!important}
+.open .lid{animation:none;transform:translateY(-100px) rotate(-8deg)}
+.open .legs{display:none}
+.open .frog{transform:translateY(0);opacity:1}
+@keyframes chew{to{transform:translateY(10px)}}
+@keyframes kick{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes munch{50%{transform:rotate(2deg)}}
+#letter{display:none;max-width:420px;background:#fffdf3;border:4px solid #24452f;border-radius:24px;padding:24px;font-size:1.3rem;line-height:1.5;text-align:left;box-shadow:8px 8px 0 #24452f}
+#letter p+p{margin-top:14px}
+#letter.show{display:block;animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1 id="title">Tolong! Kodoknya dimakan peti!</h1>
+
+<button id="chest" aria-label="Buka petinya">
+<svg viewBox="0 0 300 280" aria-hidden="true">
+  <g stroke="#24452f" stroke-width="5" stroke-linejoin="round">
+    <g class="legs" fill="#7ccf5b">
+      <path d="M125 170 Q70 130 85 85 L60 65 L85 70 L90 50 L102 75 Q100 115 145 155Z"/>
+      <path d="M175 170 Q230 130 215 85 L240 65 L215 70 L210 50 L198 75 Q200 115 155 155Z"/>
+    </g>
+    <g class="frog">
+      <ellipse cx="150" cy="140" rx="68" ry="55" fill="#7ccf5b"/>
+      <circle cx="115" cy="92" r="24" fill="#7ccf5b"/><circle cx="185" cy="92" r="24" fill="#7ccf5b"/>
+      <circle cx="115" cy="92" r="8" fill="#24452f"/><circle cx="185" cy="92" r="8" fill="#24452f"/>
+      <path d="M125 130 Q150 152 175 130" fill="none"/>
+      <path d="M150 182 C110 155 128 135 150 154 C172 135 190 155 150 182Z" fill="#ff7d93"/>
+    </g>
+    <rect x="50" y="170" width="200" height="95" rx="10" fill="#c98a4b"/>
+    <path d="M58 172 l14 18 14-18 14 18 14-18 14 18 14-18 14 18 14-18 14 18 14-18 14 18 14-18" fill="#fff"/>
+    <rect x="132" y="205" width="36" height="34" rx="6" fill="#ffd45c"/>
+    <g class="lid">
+      <path d="M50 170 V145 Q55 105 150 105 Q245 105 250 145 V170Z" fill="#b5743a"/>
+      <path d="M58 168 l14-16 14 16 14-16 14 16 14-16 14 16 14-16 14 16 14-16 14 16 14-16 14 16" fill="#fff"/>
+      <circle cx="105" cy="132" r="7" fill="#24452f"/><circle cx="195" cy="132" r="7" fill="#24452f"/>
+    </g>
+  </g>
+</svg>
+</button>
+
+<p id="hint">Ketuk peti buat nolong si kodok</p>
+
+<div id="letter" aria-live="polite">
+  <p>Maafff yaa sayangg, maaf yaaaa piyungkuuu. Aku tauu aku udah bikin kamu sedih, merasa sendirian, merasa ga dimengerti, dan jujur aku sedih bangett kalo ternyata sikap dan kata kataku kemarin bikin kamu ngerasain hal sesakit itu. akuu beneran ga bermaksud kamu sampai ngerasain hal kaya gini sayangggg 😞</p>
+  <p>Aku tauu kamu punya perasaan juga, kamu juga bisa sakit hati, kecewa, sedih, dan ngerasa ga dimengerti. dann aku gamau sedikit pun kamu berpikit kalo aku ga peduli sama semua itu. Aku peduli kok sayanggg. peduli bangettt. aku mungkin ga selalu bisa nunjukin atau menyampaikan kepedulianku dengan cara yang tepat, tapi bukan berarti perasaan kamu ga penting buat aku..</p>
+  <p>Maafin aku yaa sayanggg, kalo kemarin kalimatku bikin kamu sakit hati. maaf karena lagi lagi aku salah dalam menyampaikan sesuatu dan malah bikin keadaan kita makin buruk. aku gamau kamu ngerasa sendirian dalam hubungan ini, aku gamau kamu merasa kalo perasaanmu harus kamu pendem sendiri karena aku ga mau memahami kamu</p>
+  <p>Aku kangen kamu tauuuu yanggg. kangen kita yang kaya biasanya, kangen ngobrol sama kamu, kangen main sama kamu, kangen bercanda sama kamu, kangen rasanya bisa deket sama kamu tanpa ada jarak dan perasaan ga enak di antara kita. aku gamau kita kaya gini terus sayanggg. aku gamau hal hal yang harusnya kita lewati bersama malah bikin kita semakin jauh</p>
+  <p>Aku pengen kita bahagia, saling memahami, saling mendengarkan, dan saling membuat satu sama lain merasa dicintai tanpa harus mempertanyakan apakah perasaan kita masih berarti untuk satu sama lain</p>
+  <p>So, please don't ever think that your feelings don't matter to me. They do, sweetheart. They matter so much to me. kamu juga penting banget buat aku, lebih dari yang mungkin bisa aku ungkapin lewat kata kata ini</p>
+  <p>Pleasee, terima maafku yaa yangg 😔❤ aku bener bener minta maaf sama kamu. aku sayang banget sama kamu, dan jujur aku takut banget kehilangan kamu. aku gamau kehilangan seseorang yang aku sayang hanya karena kita belum bisa saling memahami dengan baik. I love you so much, piyungkuuuu ❤❤❤</p>
+</div>
+
+<script>
+const chest = document.getElementById('chest');
+chest.addEventListener('click', () => {
+  if (chest.classList.contains('open')) return;
+  chest.classList.add('open');
+  document.getElementById('title').textContent = 'Kodoknya bawa pesan buat kamu';
+  document.getElementById('hint').hidden = true;
+  setTimeout(() => {
+    const letter = document.getElementById('letter');
+    letter.classList.add('show');
+    letter.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }, 800);
+});
+</script>
+</body>
+</html>
